@@ -1,0 +1,32 @@
+name: Browser RDP (Chrome Remote Desktop)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  rdp:
+    runs-on: windows-latest
+    timeout-minutes: 360
+
+    steps:
+    - name: Enable RDP user
+      run: |
+        net user runneradmin "123456" /add
+        net localgroup administrators runneradmin /add
+
+    - name: Download Chrome Remote Desktop
+      run: |
+        curl -L -o crd.msi https://dl.google.com/edgedl/chrome-remote-desktop/chromeremotedesktop.msi
+        msiexec /i crd.msi /quiet /norestart
+
+    - name: Start Chrome Remote Desktop
+      run: |
+        echo "====================================="
+        echo "GO TO THIS LINK IN YOUR BROWSER:"
+        echo "https://remotedesktop.google.com/headless"
+        echo ""
+        echo "Login with your Google account"
+        echo "Copy the command shown there"
+        echo "Paste it into this workflow logs"
+        echo "====================================="
+        timeout /t 21600
